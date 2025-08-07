@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Ordenando com JS</title>
+
+  <!-- b) Inclui o arquivo JS com as funções de ordenação -->
+  <script src="ordenando.js" defer></script>
+</head>
+<body>
+  <h1>Lista de Números</h1>
+
+  <!-- c) Campo de entrada numérico -->
+  <input type="number" id="valor" placeholder="Digite um número" />
+
+  <!-- d) Botão Adicionar -->
+  <button onclick="add()">Adicionar</button>
+
+  <br><br>
+
+  <!-- e) Campo de seleção dos algoritmos -->
+  <label for="algoritmo">Escolha o algoritmo:</label>
+  <select id="algoritmo">
+    <option value="bubble" selected>Bubble Sort</option>
+    <option value="selection">Selection Sort</option>
+    <option value="quick">Quick Sort</option>
+  </select>
+
+  <!-- f) Botão Ordenar -->
+  <button onclick="ordenar()">Ordenar</button>
+
+  <!-- g) Botão Misturar -->
+  <button onclick="misturar()">Misturar</button>
+
+  <br><br>
+
+  <!-- h) Lista UL para exibir os valores -->
+  <ul id="valores"></ul>
+
+  <!-- i) Script com funções add, ordenar e misturar -->
+  <script>
+    function add() {
+      // a) Captura o campo de entrada
+      const input = document.getElementById("valor");
+
+      // b) Captura a lista UL
+      const lista = document.getElementById("valores");
+
+      // c) Cria um elemento li
+      const node = document.createElement("li");
+
+      // d) Cria um nó de texto com o valor
+      const texto = document.createTextNode(input.value);
+
+      node.appendChild(texto);
+
+      // e) Adiciona o node à lista
+      lista.appendChild(node);
+
+      // Limpa o campo de entrada
+      input.value = "";
+    }
+
+    function ordenar() {
+      // a) Captura elementos
+      const lista = document.getElementById("valores");
+      const algoritmo = document.getElementById("algoritmo");
+
+      // b/c) Converte lista em vetor de números
+      const vetor = Array.from(lista.children).map(li => eval(li.innerHTML));
+
+      // d) Aplica o algoritmo de acordo com o selectedIndex
+      switch (algoritmo.selectedIndex) {
+        case 0:
+          bubble_sort(vetor);
+          break;
+        case 1:
+          selection_sort(vetor);
+          break;
+        case 2:
+          quick_sort(vetor, 0, vetor.length - 1);
+          break;
+      }
+
+      // e) Atualiza o conteúdo da lista com os novos valores
+      lista.innerHTML = vetor.map(v => `<li>${v}</li>`).reduce((a, b) => a + b);
+    }
+
+    function misturar() {
+      // a) Captura a lista UL
+      const lista = document.getElementById("valores");
+
+      // b/c) Converte em vetor de inteiros
+      const vetor = Array.from(lista.children).map(li => eval(li.innerHTML));
+
+      // d) Embaralha
+      shuffle(vetor, 100); // 100 trocas, pode ajustar
+
+      // e) Atualiza a lista UL
+      lista.innerHTML = vetor.map(v => `<li>${v}</li>`).reduce((a, b) => a + b);
+    }
+  </script>
+</body>
+</html>

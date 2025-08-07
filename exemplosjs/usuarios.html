@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Usuários de Teste via REST</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="container bg-warning">
+
+    <h1 class="my-4">Usuários de Teste via REST</h1>
+    <p><small>Os usuários deste exemplo são fornecidos pela <a href="https://reqres.in" target="_blank" rel="noopener noreferrer">API de testes reqres.in</a></small></p>
+
+    <div id="usuarios" class="container-fluid">
+        <div class="row">
+            <!-- Painel de usuário -->
+            <div 
+                class="card col-md-3 p-2 m-3"
+                v-for="(user, index) in users" 
+                :key="index"
+            >
+                <img :src="user.avatar" class="card-img-top" alt="Avatar do usuário" />
+                <div class="card-body">
+                    <h5 class="card-title">{{ user.first_name }} {{ user.last_name }}</h5>
+                    <p class="card-text">{{ user.email }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vue.js -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.js"></script>
+    <!-- jQuery (opcional, usado para o AJAX) -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+    <script>
+        var app = new Vue({
+            el: '#usuarios',
+            data: function() {
+                return {
+                    users: []
+                }
+            },
+            mounted() {
+                this.loadUsers();
+            },
+            methods: {
+                loadUsers() {
+                    // Usando jQuery AJAX para buscar os dados
+                    $.ajax({
+                        url: 'https://reqres.in/api/users?per_page=10',
+                        method: 'GET',
+                        success: (response) => {
+                            this.users = response.data;
+                        },
+                        error: (error) => {
+                            console.error('Erro ao carregar usuários:', error);
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
